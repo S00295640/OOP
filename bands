@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Band
+{
+    public enum Genre
+    {
+        pop,
+        rap,
+        techno
+    }
+    public class Band : IComparable
+    {
+        Genre genre;
+        string bandName;
+        int formedyear;
+        string[] members;
+        public Band(string Name, int formedy, string[] members,Genre genre)
+        {
+            this.genre = genre;
+            this.bandName = Name;
+            this.formedyear = formedy;
+            this.members = members;
+        }
+
+        public int CompareTo(object obj)
+        {
+            Band otherband = obj as Band;
+            return this.bandName.CompareTo(otherband.bandName);
+        }
+
+        public override string ToString()
+        {
+            string suffix = "";
+            if (genre == Genre.pop)
+                suffix = " - Pop";
+            if (genre == Genre.rap)
+                suffix = " - Rap";
+            if (genre == Genre.techno)
+                suffix = " - techno";
+
+            return this.bandName + suffix;
+        }
+    }
+}
