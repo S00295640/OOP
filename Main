@@ -1,0 +1,51 @@
+using Labsheet1;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace Labsheet1
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    
+    public partial class MainWindow : Window
+    {
+        List<Band.Band> bands = new List<Band.Band>();
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            string[] bandNames = new string[] { "The flyes", "the dark punk", "nirvano", "la secte physiologique", "Imagine cats" };
+            Band.Genre[] genres = new Band.Genre[] { Band.Genre.pop, Band.Genre.techno, Band.Genre.techno, Band.Genre.rap, Band.Genre.pop };
+            int[] creationYears = { 2000, 2001, 2002, 2003, 2004 };
+            string[] grp1 = new string[] { "member1", "member2", "member3" };
+            string[] grp2 = new string[] { "member4", "member5", "member6" };
+            string[] grp3 = new string[] { "member7", "member8", "member9" };
+            string[] grp4 = new string[] { "member10", "member11", "member12" };
+            string[] grp5 = new string[] { "member13", "member14", "member15" };
+
+            string[][] members = { grp1, grp2, grp3, grp4, grp5 };
+            for (int i = 0; i < 5; i++)
+            {
+                Band.Band current_band = new Band.Band(bandNames[i], creationYears[i], members[i], genres[i]);
+                bands.Add(current_band);
+            }
+            bands.Sort();
+            BandsWdw.ItemsSource = bands;
+        }
+    }
+}
